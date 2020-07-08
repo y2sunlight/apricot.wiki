@@ -4,16 +4,15 @@
 ## Quick Start
 > TODO
 
-## Documentation
+## Directory Structure
 > TODO
 
-### English
-1. 
+## Configure
+> TODO
 
+## Usage
+1. [[http://y2sunlight.com/ground/doku.php?id=apricot:usage:en]](English)
+1. [[http://y2sunlight.com/ground/doku.php?id=apricot:usage:ja]](日本語)
 
-### Japanese
-1. ディレクトリ構造
-1. 設定
-1. 使用法
-   1. コア
-   1. アプリ 
+## License
+> TODO
