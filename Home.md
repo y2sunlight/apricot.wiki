@@ -11,8 +11,6 @@
 > TODO
 
 ## Usage
-1. [[http://y2sunlight.com/ground/doku.php?id=apricot:usage:en]](English)
-1. [[http://y2sunlight.com/ground/doku.php?id=apricot:usage:ja]](日本語)
+1. [English](http://y2sunlight.com/ground/doku.php?id=apricot:usage:en)
+1. [日本語](http://y2sunlight.com/ground/doku.php?id=apricot:usage:ja)
 
-## License
-> TODO
