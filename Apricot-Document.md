@@ -1,4 +1,4 @@
-_Currently under construction. Please wait for a while. (Sep. 17, 2020)_
+_Currently under construction. Please wait for a while._
 
 ---
 Apricot is a PHP lightweight framework for quickly creating simple web applications.
