@@ -30,7 +30,7 @@ And in addition to these main features, Apricot has implemented the following fe
 Other core features use the following external libraries:
 
 * Environment variable --- [phpdotenv](https://github.com/vlucas/phpdotenv)
-* Log output --- [monolog](https://github.com/Seldaek/monolog)
+* Logging --- [monolog](https://github.com/Seldaek/monolog)
 * Request router --- [FastRoute](https://github.com/nikic/FastRoute)
 * DI container --- [League/Container](https://github.com/thephpleague/container)
 * Template engine --- [bladeone](https://github.com/EFTEC/BladeOne)
