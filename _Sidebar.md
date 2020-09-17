@@ -16,3 +16,5 @@
 
 See below for the Japanese version.  
 日本語バージョンは以下をご覧ください。
+
+* http://www.y2sunlight.com/ground/doku.php?id=apricot:usage:ja
