@@ -4,6 +4,8 @@ See below for installation.
 
 * https://github.com/y2sunlight/apricot/blob/master/README.md
 
+The examples in this document are based on Apricot-skeletons.
+
 ## table of contents
 
 * [[Features and Overview]]
