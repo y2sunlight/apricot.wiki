@@ -22,7 +22,7 @@ Apricot consists of two parts: the core and the app. For the above reasons, the 
 * Invoking action upon request
 * Invoking middleware
 
-And in addition to these main features, Aprilot has implemented the following features uniquely.
+And in addition to these main features, Apricot has implemented the following features uniquely.
 
 * Configuration management
 * Multilingual support (Translation)
