@@ -1,10 +1,12 @@
+# Apricot Document
+
 Apricot is a PHP lightweight framework for quickly creating simple web applications.
 
 See below for installation.
 
 * https://github.com/y2sunlight/apricot/blob/master/README.md
 
-# table of contents
+## table of contents
 
 * [Features and Overview](features)
 * [Deployment and Configuration](configuration)
