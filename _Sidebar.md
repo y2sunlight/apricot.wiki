@@ -1,6 +1,6 @@
-# [[Apricot Document]]
+## [[Apricot Document]]
 
-## table of contents
+### table of contents
 
 * [[Features and Overview]]
 * [[Deployment and Configuration]]
