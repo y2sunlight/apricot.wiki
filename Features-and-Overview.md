@@ -29,16 +29,16 @@ And in addition to these main features, Apricot has implemented the following fe
 
 Other core features use the following external libraries:
 
-* 環境変数 --- [[https://github.com/vlucas/phpdotenv|phpdotenv]]
-* ログ出力 --- [[https://github.com/Seldaek/monolog|monolog]]
-* リクエストルーター --- [[https://github.com/nikic/FastRoute|FastRoute]]
-* DIコンテナ --- [[https://github.com/thephpleague/container|League/Container]]
-* テンプレートエンジン --- [[https://github.com/EFTEC/BladeOne|bladeone]]
-* エラーハンドラー --- [[https://github.com/filp/whoops|Whoops]]
+* Environment variable --- [[https://github.com/vlucas/phpdotenv|phpdotenv]]
+* Log output --- [[https://github.com/Seldaek/monolog|monolog]]
+* Request router --- [[https://github.com/nikic/FastRoute|FastRoute]]
+* DI container --- [[https://github.com/thephpleague/container|League/Container]]
+* Template engine --- [[https://github.com/EFTEC/BladeOne|bladeone]]
+* Error handler --- [[https://github.com/filp/whoops|Whoops]]
 
 In addition, the following library is included as a debugging tool in operation.
 
-* デバッグ出力 --- [[https://github.com/maximebf/php-debugbar|php-debugbar]] 
+* Debug output --- [[https://github.com/maximebf/php-debugbar|php-debugbar]] 
 
 ## App part of Apricot
 
