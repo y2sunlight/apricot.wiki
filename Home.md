@@ -8,8 +8,8 @@ See below for installation.
 
 ## table of contents
 
-* [Features and Overview](Features-and-Overview)
-* [Deployment and Configuration](Deployment and Configuration)
+* [Features and Overview](features)
+* [Deployment and Configuration](configuration)
 * [Logging and Error handling](logging-errors)
 * [Requests and Responses](http)
 * [Frontend](frontend)
