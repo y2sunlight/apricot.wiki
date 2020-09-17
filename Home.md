@@ -1,26 +1,7 @@
 # Apricot Document
 
-Apricot is a PHP lightweight framework for quickly creating simple web applications.
-
-See below for installation.
-
-* https://github.com/y2sunlight/apricot/blob/master/README.md
-
-## table of contents
-
-* [Features and Overview](features)
-* [Deployment and Configuration](configuration)
-* [Logging and Error handling](logging-errors)
-* [Requests and Responses](http)
-* [Frontend](frontend)
-* [Database](database)
-* [Models and Services](models)
-* [Middleware](middleware)
-* [Controllers](controllers)
-* [Validation](Validation)
-* [Service Providers](services)
-* [User Authentication](authentication)
-* [Utilities](utilities)
+Click below for the English version.  
+* [[Apricot Document]]
 
 See below for the Japanese version.  
 日本語バージョンは以下をご覧ください。
