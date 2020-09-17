@@ -12,3 +12,21 @@ A general web application framework consists of libraries and parts with various
 The use of these full-stack frameworks can be expected to have a great effect on development efficiency and maintainability in medium-sized and larger application development. However, relatively small application development often spends a lot of time learning, researching, editing files related to the framework, or customizing according to the rules of the framework. To solve these problems, Apricot tried to make the framework core as light as possible and place the customizable parts as outside the framework (ie, the application part) as possible.
 
 By solving this problem, you can expect the effect of suppressing the code bloat of the entire application and improving the interoperability of external libraries in relatively small-scale application development. The choice of framework must depend on the scale and functionality of the application you are developing, and we hope that the presence of Apricot will expand the choice of frameworks.
+
+## Core part of Apricot
+
+TODO
+
+## App part of Apricot
+
+TODO
+
+# Namespace
+
+TODO
+
+# Boilerplate and Singleton
+
+TODO
+
+# Overview of Apricot
