@@ -117,7 +117,7 @@ return function (FastRoute\RouteCollector $r)
 
 ## Middleware
 
-The middleware can process requests before and after the controller determined by routing, and generate responses as needed. If the middleware generates a response, the controller will not process the request. The following is an example of middleware that authenticates users using sessions (i.e., session authentication).
+The middleware can process requests before and after the controller determined by routing, and generate responses as needed. If the middleware generates a response, the controller will not process the request. The following is an example of middleware that authenticates users using sessions (i.e., Session Authentication).
 
 **`SessionAuth.php`**
 ~~~php
