@@ -46,8 +46,8 @@ The app part is implemented using the core functionality. The main task of imple
 
 Apricot places the data model-related components that these classes use in the request processing process. The base class of the data model is implemented independently by Apricot, but the other components use the following external libraries.
 
-* OR Mapper --- [[https://github.com/j4mie/idiorm|idiorm]]
-* Validator --- [[https://github.com/vlucas/valitron|Valitron]]
+* OR Mapper --- [idiorm](https://github.com/j4mie/idiorm)
+* Validator --- [Valitron](https://github.com/vlucas/valitron)
 
 These data model-related components are just samples and can be replaced by Apricot users at any time to their liking. Also, if necessary, add the necessary components from other external libraries to configure the optimum application. Once you have your own generic application configuration, you can also library it as a new framework and apply it to similar applications.
 
@@ -89,7 +89,7 @@ The request router determines which action of controllers (Controller@Action) th
 
 The following is an example of routing for CRUD operations (create, read, update, delete) on the user registration page.
 
-routes.php
+**`routes.php`**
 ~~~php
 <?php
 /**
