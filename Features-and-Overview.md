@@ -42,11 +42,7 @@ In addition, the following library is included as a debugging tool in operation.
 
 ## App part of Apricot
 
-The app part is implemented using the core functionality. The main task of implementing the app part is to embody controllers and middleware. That is, to extend those base classes. The main task of implementing the app part is to embody controllers and middleware. That is, to extend those base classes. These base classes are in the core part. 
-
-TODO:
-
-A controller is a separate class that processes a request from a client and produces a response. Middleware is also a separate class, but it is separate from the application layer formed by the controller. Both process a request and eventually either class produces a response.
+The app part is implemented using the core functionality. The main task of implementing the app part is to embody controllers and middleware. That is, to extend those base classes. The main task of implementing the app part is to embody controllers and middleware. That is, to extend those base classes. These base classes are in the core part. A controller is a class that processes a particular request from a client and produces a response. Middleware is generally a class that handles extensively all or limited requests, and is separate from the application layer formed by the controller. Both process a request and eventually either class produces a response.
 
 
 
