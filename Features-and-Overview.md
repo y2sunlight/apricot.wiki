@@ -85,6 +85,10 @@ In this way, Apricot allows you to code in a simple and easy style using boilerp
 In order to get an overview of Apricot, we will explain from receiving a client request to returning a response by using a user registration application as an example.
 
 ## Request router
+The request router determines which action of controllers (Controller@Action) the application endpoint invokes. Apricot uses [FastRoute](https://github.com/nikic/FastRoute) as the request router. Routing settings are made by editing the `config/routes.php` file.
+
+The following is an example of routing for CRUD operations (create, read, update, delete) on the user registration page.
+
 > TODO
 
 ## Middleware
