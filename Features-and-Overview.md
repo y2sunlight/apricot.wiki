@@ -44,11 +44,18 @@ In addition, the following library is included as a debugging tool in operation.
 
 The app part is implemented using the core functionality. The main task of implementing the app part is to embody controllers and middleware. That is, to extend those base classes. The main task of implementing the app part is to embody controllers and middleware. That is, to extend those base classes. These base classes are in the core part. A controller is a class that processes a particular request from a client and produces a response. Middleware is generally a class that handles extensively all or limited requests, and is separate from the application layer formed by the controller. Both process a request and eventually either class produces a response.
 
+Apricot places the data model-related components that these classes use in the request processing process. The base class of the data model is implemented independently by Apricot, but the other components use the following external libraries.
 
+* OR Mapper --- [[https://github.com/j4mie/idiorm|idiorm]]
+* Validator --- [[https://github.com/vlucas/valitron|Valitron]]
+
+These data model-related components are just samples and can be replaced by Apricot users at any time to their liking. Also, if necessary, add the necessary components from other external libraries to configure the optimum application. Once you have your own generic application configuration, you can also library it as a new framework and apply it to similar applications.
 
 # Namespace
 
-TODO
+The namespace for the app part of Apricot is `\App`. The source code of the app part is placed in `app` under the project directory.
+
+On the other hand, the namespace of the core part is `\Apricot`. If you installed Apricot as a project, it will be located in the `core` under the project directory, and if you installed it as a library, it will be located under `vendor/y2sunlight/apricot/core` according to Composer rules.
 
 # Boilerplate and Singleton
 
