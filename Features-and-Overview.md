@@ -59,6 +59,25 @@ On the other hand, the namespace of the core part is `\Apricot`. If you installe
 
 # Boilerplate and Singleton
 
-TODO
+Apricot provides boilerplates and singletons as easy ways to call the framework in controllers, middleware and templates. A Boilerplate is a helper function that allows you to use the code patterns of frequently used the framework as a function. For example:
+
+~~~php
+$app_name = env('APP_NAME');
+$log_name = config('monolog.name');
+~~~
+
+`env ()` is the boilerplate to get the values ​​of the environment variables, and `config ()` is the boilerplate to get the values ​​of the configuration variables specified in dot notation. For information on boilerplate, see the [[Utilities]] chapter in this document.
+
+The following is an example of a singleton that outputs a log.
+
+~~~php
+Log::error($message);
+~~~
+
+The Log class is a singleton that wraps the Logger class of [monolog](https://github.com/Seldaek/monolog), and `Log::error()` is a method that outputs an error level log. This Coding has the same style as the familiar Facade in Laravel. All Apricot singletons allow methods to be used with this static access style.
+
+There are many other singletons in Apricot, such as Input, Session and Cookie which get requests, or View of the template engine. These singletons can be used from anywhere in the application.
+
+In this way, Apricot allows you to code in a simple and easy style using boilerplates and singletons.
 
 # Overview of Apricot
