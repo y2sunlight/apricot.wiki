@@ -57,7 +57,7 @@ The namespace for the app part of Apricot is `\App`. The source code of the app 
 
 On the other hand, the namespace of the core part is `\Apricot`. If you installed Apricot as a project, it will be located in the `core` under the project directory, and if you installed it as a library, it will be located under `vendor/y2sunlight/apricot/core` according to Composer rules.
 
-# Boilerplates and Singletons
+# Boilerplate and Singleton
 
 Apricot provides boilerplates and singletons as easy ways to call the framework in controllers, middleware and templates. A Boilerplate is a helper function that allows you to use the code patterns of frequently used the framework as a function. For example:
 
@@ -81,3 +81,38 @@ There are many other singletons in Apricot, such as Input, Session and Cookie wh
 In this way, Apricot allows you to code in a simple and easy style using boilerplates and singletons.
 
 # Overview of Apricot
+
+In order to get an overview of Apricot, we will explain from receiving a client request to returning a response by using a user registration application as an example.
+
+## Request router
+> TODO
+
+## Middleware
+> TODO
+
+## Controller
+> TODO
+
+## Getting an HTTP request
+> TODO
+
+## Generating an HTTP response
+> TODO
+
+## Interceptor
+> TODO
+
+## Validation
+> TODO
+
+## Transaction
+> TODO
+
+## Model
+> TODO
+
+## HTML template
+> TODO
+
+## Translation
+> TODO
