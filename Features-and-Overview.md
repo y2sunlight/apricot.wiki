@@ -196,7 +196,64 @@ return
 ~~~
 
 ## Controller
-> TODO
+
+When the endpoint configured by routing is accessed and the middleware does not generate a response, Apricot will invoke the controller@action. All concrete classes of controllers inherit from `App\Foundation\Controller` in the app part of Apricot, and this `Controller` class inherits from `Apricot\Foundation\BaseController` in the core part. All Controllers should be located in 'app/Controllers' under the project directory (where the namespace is `\App\Controllers`).
+
+**'Controller inheritance relationship'**
+```
+ConcreteController => Controller => BaseController
+```
+
+The main function of the `BaseController` class in the core part is to register an interceptor with the controller. And the `Controller` class in the app part has the ability to allow actions to support transactions.
+
+The following is an example of a user controller. Here is the constructor and an empty action method.
+
+```php
+<?php
+namespace App\Controllers;
+
+use App\Foundation\Controller;
+use App\Models\User;
+
+/**
+ * User Controller
+ */
+class UserController extends Controller
+{
+    /**
+     * @var \App\Models\User
+     */
+    private $user;
+
+    /**
+     * Creates a user controller.
+     */
+    public function __construct(User $user)
+    {
+        // User Model
+        $this->user = $user;
+
+        // Registers interceptors.
+        $this->intercept('insert', 'UserInterceptor@insert');
+        $this->intercept('update', 'UserInterceptor@update');
+
+        // Registers transactional actions.
+        $this->transactional('insert','update','delete');
+    }
+
+    public function index(){}         /* Users list page.        */
+    public function create(){}        /* User registration page. */
+    public function insert(){}        /* Inserts a user record.  */
+    public function edit(int $id){}   /* User edit page.         */
+    public function update(int $id){} /* Updates a user record.  */
+    public function delete(int $id){} /* Deletes a user record.  */
+}
+```
+The controller constructor supports the Auto Wiring feature. This is a feature that recursively and automatically resolves an object and all its dependencies by looking at the type hints in the constructor arguments. However, only object type variables can be injected. Auto Wiring is achieved using the external library [League/Container](https://github.com/thephpleague/container).
+
+The model class and/or service class are generally specified as the arguments used by the Auto Wiring. Here, the user model is specified in the constructor argument and it is stored in the member variable.
+
+Also, in the constructor, [[#Interceptor]] is registered for the controller action, and [[#Transaction]] is applied. See the next section for them.
 
 ## Getting an HTTP request
 > TODO
