@@ -253,7 +253,7 @@ The controller constructor supports the Auto Wiring feature. This is a feature t
 
 The model class and/or service class are generally specified as the arguments used by the Auto Wiring. Here, the user model is specified in the constructor argument and it is stored in the member variable.
 
-Also, in the constructor, [[#Interceptor]] is registered for the controller action, and [[#Transaction]] is applied. See the next section for them.
+Also, in the constructor, [interceptors](#Interceptor) are registered for the controller actions, and the actions are made  [transactional](#Transaction). See the next section for them.
 
 ## Getting an HTTP request
 > TODO
