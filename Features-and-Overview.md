@@ -199,7 +199,7 @@ return
 
 When the endpoint configured by routing is accessed and the middleware does not generate a response, Apricot will invoke the controller@action. All concrete classes of controllers inherit from `App\Foundation\Controller` in the app part of Apricot, and this `Controller` class inherits from `Apricot\Foundation\BaseController` in the core part. All Controllers should be located in 'app/Controllers' under the project directory (where the namespace is `\App\Controllers`).
 
-**'Controller inheritance relationship'**
+**Controller inheritance relationship**
 ```
 ConcreteController => Controller => BaseController
 ```
