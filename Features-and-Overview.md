@@ -165,7 +165,35 @@ class SessionAuth implements Middleware
 }
 ~~~
 
->TODO
+All middleware concrete classes implemented in the app part need to implement the `process()` method.
+
+The middleware intervenes in all controllers, but excludes controllers registered in the `$exclude` variable. `AuthUser` is a singleton of authenticated user class, and `AuthUser::verify()` is a method to check user authentication. Successful user authentication causes the next invoker (i.e., `$next`) to invoke the middleware or controller@action, and if unsuccessful, redirects to the login page (i.e., `route('login')`).
+
+In Apricot's skeleton, the following middleware is initially implemented in `app/Middleware`.
+
+* User Authentication (Basic Authentication and Session Authentication)
+* Access Logging
+* CSRF Measures
+
+These can be customized directly as needed. You can also add new middleware by editing the application's configuration file `config/app.php`.
+
+**`app.php`**
+~~~php
+<?php
+/**
+ * This file contains application settings.
+ */
+return
+[
+    'middleware' =>[
+        \App\Middleware\AccessLog::class,        /* Access log */
+        \App\Middleware\VerifyCsrfToken::class,  /* Verify CSRF Token */
+        \App\Middleware\Auth\SessionAuth::class, /* Session authentication */
+        \App\Middleware\InputConverter::class,   /* Input Converter */
+        \App\Middleware\MyMiddleware::class,    /* New MyMiddleware */
+    ],
+];
+~~~
 
 ## Controller
 > TODO
