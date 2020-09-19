@@ -15,7 +15,7 @@ By solving this problem, you can expect the effect of suppressing the code bloat
 
 ## Core part of Apricot
 
-Apricot consists of two parts: the core and the app. For the above reasons, the core of Apricot is mainly composed of the following features from request to response, and is a central part of a web application.
+Apricot consists of two parts: the core and the app. For the above reasons, the core of Apricot is mainly composed of the following features from request to response, and these features is a central part of a web application.
 
 * Getting an HTTP request
 * Generating an HTTP response
@@ -256,7 +256,19 @@ The model class and/or service class are generally specified as the arguments us
 Also, in the constructor, [interceptors](#Interceptor) are registered for the controller actions, and the actions are made  [transactional](#Transaction). See the next section for them.
 
 ## Getting an HTTP request
-> TODO
+In many frameworks, all data (i.e., variables such as $_SERVER, $_GET, $_POST, $_FILES, $_SESSION) that reach the application from the CGI or PHP environment is encapsulated in one class called like `Request`. In addition to these data, the request class also has  session variables called Flash, which are saved only once (the variables are saved until the next page transition).
+
+Apricot does not have `Request` class. Instead, it has singletons of classes that encapsulate each variable set. There are the following singletons for getting requests:
+
+> TODO:
+
+* Input — Form submission data (GET or POST variable: method dependent)
+* QueryString — Query string (GET variable)
+* Session — SESSION variable
+* Flash — One-time valid SESSION variable
+* Cookie — COOKIE variable
+
+Since these are singletons, you can get requests from anywhere in your application. The following is an example of getting a request with the insert action of the user controller.
 
 ## Generating an HTTP response
 > TODO
