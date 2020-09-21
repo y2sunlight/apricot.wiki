@@ -337,11 +337,7 @@ The purpose of the interceptor is to pass reliable input data to the action, and
 
 The interceptor returns `void` if there are no errors, but can abort subsequent actions by returning a response object if there is a validation error or the like.
 
->TODO:
-
-The following is an example of an interceptor (`UserInterceptor@insert`). The first argument of the interceptor is an instance of the controller, followed by the same arguments as the action.
-
-In the case of this method, there is no argument in the controller's intser action, so there is only one intser interceptor argument.
+The following is an example of an interceptor (`UserInterceptor@insert`). The first argument of the interceptor is an instance of the controller, followed by the same arguments as the action. In the case of this method, there is no argument in the controller's intser action, so there is only one intser interceptor argument.
 
 **`UserInterceptor.php`**
 ~~~php
