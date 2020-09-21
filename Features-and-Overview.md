@@ -370,6 +370,8 @@ class UserInterceptor
 }
 ~~~
 
+In this example, after validation, `Input::remove()` is used to remove the input variables used only for validation. See the [next section](#Validation) for an example of a complete interceptor.
+
 ## Validation
 > TODO
 
