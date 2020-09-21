@@ -317,14 +317,10 @@ User data is retrieved from the user ID (`$id`) included in the URI using the us
 
 If the user data is successfully retrieved, call the boilerplate `render()` to render the HTML. Pass the HTML template name in the first argument of `render()` and the template variable in the form of `[variable name => value]` in the second argument. If you fail to retrieve user data, the error information is attached ( `withOldErrors()` ) and redirected to `users`.
 
-> TODO
-
----
-The return value of the action is the response object.
-
-There are two types of responses, a render response and a redirect response, as in this example, and Aprocot will generate an appropriate response depending on which type of response the return value of the action is.
+The return value of the action is the response object. There are two types of responses, a render response and a redirect response, as in this example, and Apricot will generate an appropriate HTTP response depending on which type of response the return value of the action is.
 
 ## Interceptor
+
 > TODO
 
 ~~~php
