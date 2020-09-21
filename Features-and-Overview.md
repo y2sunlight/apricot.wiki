@@ -256,19 +256,34 @@ The model class and/or service class are generally specified as the arguments us
 Also, in the constructor, [interceptors](#Interceptor) are registered for the controller actions, and the actions are made  [transactional](#Transaction). See the next section for them.
 
 ## Getting an HTTP request
-In many frameworks, all data (i.e., variables such as $_SERVER, $_GET, $_POST, $_FILES, $_SESSION) that reach the application from the CGI or PHP environment is encapsulated in one class called like `Request`. In addition to these data, the request class also has  session variables called Flash, which are saved only once (the variables are saved until the next page transition).
+In many frameworks, all data (i.e., variables such as $_SERVER, $_GET, $_POST, $_FILES, $_SESSION) that reach the application from the CGI or PHP environment is encapsulated in one class called like `Request`. In addition to these data, the request class also has session variables called Flash, which are saved only once (the variables are saved until the next page transition).
 
-Apricot does not have `Request` class. Instead, it has singletons of classes that encapsulate each variable set. There are the following singletons for getting requests:
-
-> TODO:
+Apricot does not have a class like `Request`. Instead, it has singletons of classes that encapsulate individual variables. There are the following singletons for getting requests:
 
 * Input — Form submission data (GET or POST variable: method dependent)
 * QueryString — Query string (GET variable)
 * Session — SESSION variable
-* Flash — One-time valid SESSION variable
+* Flash —  Last input variable valid only once (saved as SESSION variable)
 * Cookie — COOKIE variable
 
-Since these are singletons, you can get requests from anywhere in your application. The following is an example of getting a request with the insert action of the user controller.
+Since these are singletons, you can get requests from anywhere in your application. The following is an example of getting requests with the insert action of the user controller.
+
+'''php
+/**
+ * Inserts a user record.
+ *
+ * @return \Apricot\Foundation\Response
+ */
+public function insert()
+{
+    $inputs = Input::all();
+
+    // Do something.
+    // ...
+}
+'''
+
+`Input` is a singleton of the class that holds the submitted data (input variables) from the form, and `Input::all()` is a method to get all the input variables. This coding has the same style as the familiar facade in Laravel. All Apricot singletons allow methods to be used with this static access style.
 
 ## Generating an HTTP response
 > TODO
