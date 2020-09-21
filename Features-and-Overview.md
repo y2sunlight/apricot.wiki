@@ -311,8 +311,6 @@ public function edit(int $id)
 }
 ~~~
 
-> TODO
-
 User data is retrieved from the user ID (`$id`) included in the URI using the user model (`$this->user`). `findOne()` is a model method that searches by primary key.
 
 If the user data is successfully retrieved, call the boilerplate `render()` to render the HTML. Pass the HTML template name in the first argument of `render()` and the template variable in the form of `[variable name => value]` in the second argument. If you fail to retrieve user data, the error information is attached ( `withOldErrors()` ) and redirected to `users`.
@@ -321,13 +319,29 @@ The return value of the action is the response object. There are two types of re
 
 ## Interceptor
 
-> TODO
+The user controller constructor has the following code:
 
 ~~~php
 // Registers interceptors.
 $this->intercept('insert', 'UserInterceptor@insert');
 $this->intercept('update', 'UserInterceptor@update');
 ~~~
+
+`intercept()` is a method of the base controller class that registers the interceptor with the action. For example, in the insert action example above, the `insert` method of the `UserInterceptor` class is registered as an interceptor for this action. Interceptors should be located in `app/Controllers/Interceptors` under the project directory (namespace is `\app\Controllers\Interceptors`).
+
+The purpose of the interceptor is to pass reliable input data to the action, and its main uses are:
+
+* Input data Validation
+* Filtering unwanted input data
+* Input data Conversion
+
+The interceptor returns `void` if there are no errors, but can abort subsequent actions by returning a response object if there is a validation error or the like.
+
+>TODO:
+
+The following is an example of an interceptor (`UserInterceptor@insert`). The first argument of the interceptor is an instance of the controller, followed by the same arguments as the action.
+
+In the case of this method, there is no argument in the controller's intser action, so there is only one intser interceptor argument.
 
 **`UserInterceptor.php`**
 ~~~php
