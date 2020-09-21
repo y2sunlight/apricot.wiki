@@ -313,13 +313,12 @@ public function edit(int $id)
 
 > TODO
 
-User information is obtained from the user ID ($ id) included in the URI using the user model ($ this-> user). findOne () is a model method that searches by primary key.
----
-If the user information is successfully retrieved, call the boilerplate render () to render the HTML.
+User data is retrieved from the user ID (`$id`) included in the URI using the user model (`$this->user`). `findOne()` is a model method that searches by primary key.
 
-Pass the HTML template name in the first argument of render () and the template variable in the form of [variable name => value] in the second argument.
+If the user data is successfully retrieved, call the boilerplate `render()` to render the HTML. Pass the HTML template name in the first argument of `render()` and the template variable in the form of `[variable name => value]` in the second argument. If you fail to retrieve user data, the error information is attached ( `withOldErrors()` ) and redirected to `users`.
 
-If the acquisition of user information fails, the error information is attached (withOldErrors ()) and redirected to''users''.
+> TODO
+
 ---
 The return value of the action is the response object.
 
