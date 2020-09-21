@@ -373,7 +373,8 @@ class UserInterceptor
 In this example, after validation, `Input::remove()` is used to remove the input variables used only for validation. See the [next section](#Validation) for an example of a complete interceptor.
 
 ## Validation
-> TODO
+
+Apricot uses [Valitron](https://github.com/vlucas/valitron) for server-side validation. The following is a complete example of the interceptor (`UserInterceptor@insert`) shown in the [previous section](#Interceptor).
 
 **`UserInterceptor.php`**
 ~~~php
@@ -401,6 +402,14 @@ public function insert(Controller $controller)
     Input::remove('password_confirmation');
 }
 ~~~
+
+In this example, after getting the input variables with `Input::all()`, an instance of 'Validator' is created.
+
+Validator's `rule()` method applies validations rule to the input variables. In this example, the `required` rule, which means required input, is applied to the input variables account and password. In addition, the `labels()` method sets the item names used in the error message.
+
+Validation is performed using the `validate()` method. When validation fails, use `withInputs()` to save the input variables and `withErrors()` to save the validation error bag in the Flash variable. Then, `redirect()` creates a response object that redirects to the previous screen and returns it. When the interceptor returns a response object, Apricot returns the response to the client without invoking the controller action.
+
+See [Valitron's README](https://github.com/vlucas/valitron/blob/master/README.md) for validation details.
 
 ## Transaction
 
