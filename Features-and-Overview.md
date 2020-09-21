@@ -253,7 +253,7 @@ The controller constructor supports the Auto Wiring feature. This is a feature t
 
 The model class and/or service class are generally specified as the arguments used by the Auto Wiring. Here, the user model is specified in the constructor argument and it is stored in the member variable.
 
-Also, in the constructor, [interceptors](#Interceptor) are registered for the controller actions, and the actions are made  [transactional](#Transaction). See the next section for them.
+Also, in the above constructor, [interceptors](#Interceptor) are registered for the controller actions, and the actions are made [transactional](#Transaction). See the next section for them.
 
 ## Getting an HTTP request
 
@@ -264,7 +264,7 @@ Apricot does not have a class like `Request`. Instead, it has singletons of clas
 * Input — Form submission data (GET or POST variable: method dependent)
 * QueryString — Query string (GET variable)
 * Session — SESSION variable
-* Flash —  Last input variable valid only once (saved as SESSION variable)
+* Flash —  SESSION variable that exists only until the next request processing
 * Cookie — COOKIE variable
 
 Since these are singletons, you can get requests from anywhere in your application. The following is an example of getting requests with the insert action of the user controller.
@@ -327,7 +327,7 @@ $this->intercept('insert', 'UserInterceptor@insert');
 $this->intercept('update', 'UserInterceptor@update');
 ~~~
 
-`intercept()` is a method of the base controller class that registers the interceptor with the action. For example, in the insert action example above, the `insert` method of the `UserInterceptor` class is registered as an interceptor for this action. Interceptors should be located in `app/Controllers/Interceptors` under the project directory (namespace is `\app\Controllers\Interceptors`).
+`intercept()` is a method of `BaseController` class, and registers the interceptor with the action. For example, in the insert action example above, the `insert` method of the `UserInterceptor` class is registered as an interceptor for this action. Interceptors should be located in `app/Controllers/Interceptors` under the project directory (namespace is `\app\Controllers\Interceptors`).
 
 The purpose of the interceptor is to pass reliable input data to the action, and its main uses are:
 
@@ -413,12 +413,19 @@ See [Valitron's README](https://github.com/vlucas/valitron/blob/master/README.md
 
 ## Transaction
 
+The user controller constructor has the following code:
+
 ~~~php
 // Registers transactional actions.
 $this->transactional('insert','update','delete');
 ~~~
 
+`transactional()` is a method of `Controller` class, and makes an action a transactional. In the above example, the insert, update, and delete actions are made transactional.
+
+Apricot starts a transaction before invoking the action, and if the action does not throw an exception, it considers the transaction successful and commits the transaction. On the other hand, if the action throws an `ApplicationException` exception, Apricot catches it, outputs an error log, and returns a redirect response to return to the previous page.
+
 ## Model
+
 > TODO
 
 **`User.php`**
