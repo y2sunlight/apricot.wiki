@@ -256,6 +256,7 @@ The model class and/or service class are generally specified as the arguments us
 Also, in the constructor, [interceptors](#Interceptor) are registered for the controller actions, and the actions are made  [transactional](#Transaction). See the next section for them.
 
 ## Getting an HTTP request
+
 In many frameworks, all data (i.e., variables such as $_SERVER, $_GET, $_POST, $_FILES, $_SESSION) that reach the application from the CGI or PHP environment is encapsulated in one class called like `Request`. In addition to these data, the request class also has session variables called Flash, which are saved only once (the variables are saved until the next page transition).
 
 Apricot does not have a class like `Request`. Instead, it has singletons of classes that encapsulate individual variables. There are the following singletons for getting requests:
@@ -268,7 +269,7 @@ Apricot does not have a class like `Request`. Instead, it has singletons of clas
 
 Since these are singletons, you can get requests from anywhere in your application. The following is an example of getting requests with the insert action of the user controller.
 
-'''php
+~~~php
 /**
  * Inserts a user record.
  *
@@ -281,27 +282,299 @@ public function insert()
     // Do something.
     // ...
 }
-'''
+~~~
 
 `Input` is a singleton of the class that holds the submitted data (input variables) from the form, and `Input::all()` is a method to get all the input variables. This coding has the same style as the familiar facade in Laravel. All Apricot singletons allow methods to be used with this static access style.
 
 ## Generating an HTTP response
+
+The following is an example of an action that displays the edit page of the user controller.
+
+~~~php
+/**
+ * User edit page.
+ *
+ * @return \Apricot\Foundation\Response
+ */
+public function edit(int $id)
+{
+    // Finds By the primary key
+    $user = $this->user->findOne($id);
+    if ($user!==false)
+    {
+        return render("user.edit", ["user"=>$user]);
+    }
+    else
+    {
+        return redirect(route("users"))->withOldErrors();
+    }
+}
+~~~
+
 > TODO
+
+User information is obtained from the user ID ($ id) included in the URI using the user model ($ this-> user). findOne () is a model method that searches by primary key.
+---
+If the user information is successfully retrieved, call the boilerplate render () to render the HTML.
+
+Pass the HTML template name in the first argument of render () and the template variable in the form of [variable name => value] in the second argument.
+
+If the acquisition of user information fails, the error information is attached (withOldErrors ()) and redirected to''users''.
+---
+The return value of the action is the response object.
+
+There are two types of responses, a render response and a redirect response, as in this example, and Aprocot will generate an appropriate response depending on which type of response the return value of the action is.
 
 ## Interceptor
 > TODO
 
+~~~php
+// Registers interceptors.
+$this->intercept('insert', 'UserInterceptor@insert');
+$this->intercept('update', 'UserInterceptor@update');
+~~~
+
+**`UserInterceptor.php`**
+~~~php
+<?php
+namespace App\Controllers\Interceptors;
+
+use Apricot\Input;
+use App\Foundation\Controller;
+
+/**
+ * User Interceptor
+ */
+class UserInterceptor
+{
+    /**
+     * Interceptor for insert method.
+     *
+     * @return void|\Apricot\Foundation\Response return Response if failed
+     */
+    public function insert(Controller $controller)
+    {
+        $inputs = Input::all();
+
+        // Validation
+        // ...
+
+        // Removes unnecessary inputs
+        Input::remove('password_confirmation');
+    }
+}
+~~~
+
 ## Validation
 > TODO
 
+**`UserInterceptor.php`**
+~~~php
+/**
+ * Interceptor for insert method.
+ *
+ * @return void|\Apricot\Foundation\Response return Response if failed
+ */
+public function insert(Controller $controller)
+{
+    $inputs = Input::all();
+
+    // Validation
+    $v =(new \Valitron\Validator($inputs))
+    ->rule('required', ['account','password'])
+    ->labels(inputLabels('messages.user.create'));
+
+    if(!$v->validate())
+    {
+        $errorBag = new ValidatorErrorBag($v->errors());
+        return redirect(back())->withInputs()->withErrors($errorBag);
+    }
+
+    // Removes unnecessary inputs
+    Input::remove('password_confirmation');
+}
+~~~
+
 ## Transaction
-> TODO
+
+~~~php
+// Registers transactional actions.
+$this->transactional('insert','update','delete');
+~~~
 
 ## Model
 > TODO
 
+**`User.php`**
+~~~php
+<?php
+namespace App\Models;
+
+use App\Foundation\Model;
+use ORM;
+
+/**
+ * User Model
+ */
+class User extends Model
+{
+    /**
+     * {@inheritDoc}
+     * @see \App\Foundation\Model::insert()
+     */
+    public function insert(array $inputs):ORM
+    {
+        // Encrypt the password that is required for new registration.
+        $inputs['password'] = password_hash($inputs['password'], PASSWORD_DEFAULT);
+
+        return parent::insert($inputs);
+    }
+
+    /**
+     * {@inheritDoc}
+     * @see \App\Foundation\Model::update()
+     */
+    public function update($id, array $inputs):ORM
+    {
+        // Updates a password only if entered
+        if(empty($inputs['password'])) unset($inputs['password']);
+
+        if(array_key_exists('password', $inputs))
+        {
+            // Encrypts the entered password
+            $inputs['password'] = password_hash($inputs['password'], PASSWORD_DEFAULT);
+        }
+
+        return parent::update($id, $inputs);
+    }
+}
+~~~
+
 ## HTML template
+
 > TODO
+~~~php
+public function index()
+{
+    $users = $this->user->findAll();
+    return render("user.index", ["users"=>$users]);
+}
+~~~
+
+**`user.index.blade.php`**
+~~~php
+{{-- Parent layout --}}
+@extends('layout')
+
+{{-- title --}}
+@section('title', __('messages.user.index.title'))
+
+{{--content --}}
+@section('content')
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>{{__('messages.user.index.id')}}</th>
+                <th>{{__('messages.user.index.account')}}</th>
+                <th>{{__('messages.user.index.email')}}</th>
+                <th>{{__('messages.user.index.created_at')}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($users as $user)
+            <tr data-href="{{route("user/{$user->id}/edit")}}">
+                <td>{{ $user->id }}</td>
+                <td>{{ $user->account }}</td>
+                <td>{{ $user->email }}</td>
+                <td>{{ ViewHelper::formatDatetime($user->created_at) }}</td>
+            </tr>
+            @endforeach
+        </tbody>
+    </table>
+</div>
+<button type="button" id="btn_new" class="btn btn-secondary" onclick="location.href='{{route('user/create')}}'">{{__('messages.user.index.btn_new')}}</button>
+@endsection
+~~~
+
+### Class Arias ###
+
+> TODO
+
+**`aliases.setup.php`**
+~~~php
+<?php
+/**
+ * Registers the class alias used in the view template
+ */
+return function():bool
+{
+    $aliases =
+    [
+        /* Apricot */
+        'Input' => Apricot\Input::class,
+        'QueryString' => Apricot\QueryString::class,
+        'Session' => Apricot\Session::class,
+        'Flash' => Apricot\Flash::class,
+        'Cookie' => Apricot\Cookie::class,
+        'Config' => Apricot\Config::class,
+        'Log' => Apricot\Log::class,
+        'Debug' => Apricot\Debug::class,
+        'DebugBar' => Apricot\DebugBar::class,
+        'ErrorBag' => Apricot\Foundation\ErrorBag::class,
+
+        /* App */
+        'ViewHelper' => App\Helpers\ViewHelper::class,
+        'ValidatorErrorBag' => App\Foundation\ValidatorErrorBag::class,
+        'AuthUser' => App\Foundation\Security\AuthUser::class,
+    ];
+
+    // Creates an alias for a class
+    foreach($aliases as $alias_name => $original_class)
+    {
+        class_alias($original_class, $alias_name);
+    }
+    return true; // Must return true on success
+};
+~~~
 
 ## Translation
 > TODO
+
+~~~php
+$message = Lang::get('messages.user.index.account');
+~~~
+
+~~~php
+$message = __('messages.user.index.account');
+~~~
+
+~~~
+your-project [Project directory]
+ |
+ ├── assets
+ |   |
+ |   ├── lang
+ |   |   |
+ |   |   ├── ja
+ |   |   |   ├── messages.php
+ |   |   |
+ |   |   ├── en
+ |   |   |   ├── messages.php
+~~~
+
+~~~php
+return [
+    'user'=>[
+        'index'=> [
+            'title'=>'List of users',
+            'id'=>'ID',
+            'account'=>'Account',
+            'email'=>'Email',
+            'note'=>'Note',
+            'created_at'=>'Created at',
+            'btn_new'=>'New',
+        ],
+    ],
+];
+~~~
