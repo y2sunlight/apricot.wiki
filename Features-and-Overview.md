@@ -420,13 +420,30 @@ The user controller constructor has the following code:
 $this->transactional('insert','update','delete');
 ~~~
 
-`transactional()` is a method of `Controller` class, and makes an action a transactional. In the above example, the insert, update, and delete actions are made transactional.
+`transactional()` is a method of `Controller` class, and makes an action transactional. In the above example, the insert, update, and delete actions are made transactional.
 
-Apricot starts a transaction before invoking the action, and if the action does not throw an exception, it considers the transaction successful and commits the transaction. On the other hand, if the action throws an `ApplicationException` exception, Apricot catches it, outputs an error log, and returns a redirect response to return to the previous page.
+Apricot starts a transaction before invoking the action, and if the action does not throw an exception, it considers the transaction successful and commits the transaction. On the other hand, if the action throws an `ApplicationException` exception, Apricot catches it, outputs an error log, and generates a redirect response to return to the previous page on behalf of the action.
 
 ## Model
 
-> TODO
+Apricot's individual model classes are created by inheriting from `\App\Foundation\Model`, but this class is supposed to be customized. The initially implemented Model class uses [https://github.com/j4mie/idiorm](Idiorm) as the ORM and implements the following methods.
+
+* `findAll()` — Finds all
+* `findOne(int $id)` — Searches by primary key
+* `create(array $inputs = null)` — Creates a new model
+* `insert(array $inputs)` — Inserts record
+* `update($id, array $inputs)` — Updates record  (with optimistic locking)
+* `delete($id)` — Deletes record
+
+These implementations assume that all tables used in the application have the following columns:
+
+* `created_at` (text) — Created date
+* `updated_at` (text) — Updated date
+* `version_no` (integer) — Version No (used in optimistic locking)
+
+As you can see, the initially implemented Model class has some assumptions. Therefore, you might want to customize or recreate it for your application. You can also use an ORM other than [https://github.com/j4mie/idiorm](Idiorm).
+
+The following is an example of a user model that inherits from the initially implemented Model class. The individual model classes are located under `\App\Models`.
 
 **`User.php`**
 ~~~php
@@ -472,6 +489,8 @@ class User extends Model
     }
 }
 ~~~
+
+The user model overrides the `insert()` and `update()` methods. `insert()` encrypts the entered password and saves it in the database. In `update()`, if the entered password is not entered, it is excluded from the input variables, otherwise it is encrypted and saved in the database.
 
 ## HTML template
 
