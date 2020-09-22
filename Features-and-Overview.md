@@ -206,7 +206,7 @@ ConcreteController => Controller => BaseController
 
 The main function of the `BaseController` class in the core part is to register an interceptor with the controller. And the `Controller` class in the app part has the ability to allow actions to support transactions.
 
-The following is an example of a user controller. Here is the constructor and an empty action method.
+The following is an example of the user controller. Here is the constructor and an empty action method.
 
 ```php
 <?php
@@ -288,7 +288,7 @@ public function insert()
 
 ## Generating an HTTP response
 
-The following is an example of an action that displays the edit page of the user controller.
+The following is an example of an action that displays the edit page in the user controller.
 
 ~~~php
 /**
@@ -443,7 +443,7 @@ These implementations assume that all tables used in the application have the fo
 
 As you can see, the initially implemented Model class has some assumptions. Therefore, you might want to customize or recreate it for your application. You can also use an ORM other than [Idiorm](https://github.com/j4mie/idiorm).
 
-The following is an example of a user model that inherits from the initially implemented Model class. The individual model classes are located under `\App\Models`.
+The following is an example of the user model that inherits from the initially implemented Model class. The individual model classes are located under `\App\Models`.
 
 **`User.php`**
 ~~~php
@@ -494,7 +494,10 @@ The user model overrides the `insert()` and `update()` methods. `insert()` encry
 
 ## HTML template
 
-> TODO
+Apricot uses the same Blade as Laravel as its template engine. The actual library used is [BladeOne](https://github.com/EFTEC/BladeOne). BladeOne is a standalone version of Blade.
+
+The following is an example of a index action in the user controller.
+
 ~~~php
 public function index()
 {
@@ -502,6 +505,10 @@ public function index()
     return render("user.index", ["users"=>$users]);
 }
 ~~~
+
+Here, the boilerplate `render()` is used to render the HTML and return it as a response. Pass the HTML template name in the first argument of `render()` and the template variable in the second argument in the form of `[variable name ⇒ value]`.
+
+The following is an example template ('user.index').
 
 **`user.index.blade.php`**
 ~~~php
@@ -538,6 +545,8 @@ public function index()
 <button type="button" id="btn_new" class="btn btn-secondary" onclick="location.href='{{route('user/create')}}'">{{__('messages.user.index.btn_new')}}</button>
 @endsection
 ~~~
+
+> TODO
 
 ### Class Arias ###
 
