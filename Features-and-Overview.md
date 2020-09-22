@@ -546,7 +546,16 @@ The following is an example template ('user.index').
 @endsection
 ~~~
 
-> TODO
+Place the template file in `assets/views/` under the project directory. Template files are typically saved as `assets/views/{path}/{name}.blade.php`. `{path}` is an option if you want to put it under a subdirectory, and generally may be given a name related to the controller name. The template file in the above example is located in `assets/views/user/index.blade.php`, so the template name will be `user.index`.
+
+The `@extends`, `@section` and `@endsection`, `@foreach` and `@endforeach` found in the example above are Blade directives. And `{{$name}}` is the Blade syntax for displaying `$name`. Refer to the following documents for details.
+
+* https://github.com/EFTEC/BladeOne — BladeOne
+* https://readouble.com/laravel/5.8/ja/blade.html — blade of laravel 5.8
+
+'__($key)' is Apricot's boilerplate that calls the translator. For details, refer to the next section, [#Translation].
+
+`ViewHelper` is a class for implementing template helpers, located under `app/Helpers/`. `ViewHelper::formatDatetime()` is a helper function that returns a date in a specified format.
 
 ### Class Arias ###
 
