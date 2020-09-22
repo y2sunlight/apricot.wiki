@@ -426,7 +426,7 @@ Apricot starts a transaction before invoking the action, and if the action does 
 
 ## Model
 
-Apricot's individual model classes are created by inheriting from `\App\Foundation\Model`, but this class is supposed to be customized. The initially implemented Model class uses [https://github.com/j4mie/idiorm](Idiorm) as the ORM and implements the following methods.
+Apricot's individual model classes are created by inheriting from `\App\Foundation\Model`, but this class is supposed to be customized. The initially implemented Model class uses [Idiorm](https://github.com/j4mie/idiorm) as the ORM and implements the following methods.
 
 * `findAll()` — Finds all
 * `findOne(int $id)` — Searches by primary key
@@ -441,7 +441,7 @@ These implementations assume that all tables used in the application have the fo
 * `updated_at` (text) — Updated date
 * `version_no` (integer) — Version No (used in optimistic locking)
 
-As you can see, the initially implemented Model class has some assumptions. Therefore, you might want to customize or recreate it for your application. You can also use an ORM other than [https://github.com/j4mie/idiorm](Idiorm).
+As you can see, the initially implemented Model class has some assumptions. Therefore, you might want to customize or recreate it for your application. You can also use an ORM other than [Idiorm](https://github.com/j4mie/idiorm).
 
 The following is an example of a user model that inherits from the initially implemented Model class. The individual model classes are located under `\App\Models`.
 
