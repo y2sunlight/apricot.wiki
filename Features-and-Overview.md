@@ -553,13 +553,13 @@ The `@extends`, `@section` and `@endsection`, `@foreach` and `@endforeach` found
 * https://github.com/EFTEC/BladeOne — BladeOne
 * https://readouble.com/laravel/5.8/ja/blade.html — blade of laravel 5.8
 
-'__($key)' is Apricot's boilerplate that calls the translator. For details, refer to the next section, [#Translation].
+`__($key)` is Apricot's boilerplate that calls the translator. For details, refer to the [next section](#Translation).
 
 `ViewHelper` is a class for implementing template helpers, located under `app/Helpers/`. `ViewHelper::formatDatetime()` is a helper function that returns a date in a specified format.
 
 ### Class Arias ###
 
-> TODO
+Template helpers and singletons (Input, Session, Flash classes, etc.) have class arias registered so they can be used in templates without using the PHP `use` operator or fully qualified namespaces. Registration of class aliases is done in `config/setup/aliases.setup.php` as follows.
 
 **`aliases.setup.php`**
 ~~~php
