@@ -597,7 +597,7 @@ return function():bool
 
 ## Translation
 
-Apricot supports multiple languages. `Lang` Singleton's `Lang::get()` method gets the message for each language from the key specified in dot notation. Which language Apricot chooses is automatically determined by the language used in your browser and the language files provided. The default language is specified by the environment variable `APP_LANG`. If this variable is not specified, it will be in English.
+Apricot supports multiple languages. `Lang` singleton's `Lang::get()` method gets the message for each language from the key specified in dot notation. Which language Apricot chooses is automatically determined by the language used in your browser and the language files provided. The default language is specified by the environment variable `APP_LANG`. If this variable is not specified, it will be in English.
 
 ~~~php
 $message = Lang::get('messages.user.index.account');
