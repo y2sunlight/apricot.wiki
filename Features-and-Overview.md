@@ -599,23 +599,12 @@ return function():bool
 ~~~
 
 ## Translation
-> TODO
 
-Apricot supports multiple languages.
-
-`Lang` Singleton's `Lang::get()` method gets the message for each language from the key specified in dot notation.
-
-Which language Apricot chooses is automatically determined by the language used in your browser and the language files provided.
-
-The default language is specified by the environment variable APP_LANG.
-
-If this variable is not specified, it will be in English.
+Apricot supports multiple languages. `Lang` Singleton's `Lang::get()` method gets the message for each language from the key specified in dot notation. Which language Apricot chooses is automatically determined by the language used in your browser and the language files provided. The default language is specified by the environment variable `APP_LANG`. If this variable is not specified, it will be in English.
 
 ~~~php
 $message = Lang::get('messages.user.index.account');
 ~~~
-
->TODO:
 
 `Lang::get()` method can also be written using a boilerplate as follows:
 
@@ -623,9 +612,7 @@ $message = Lang::get('messages.user.index.account');
 $message = __('messages.user.index.account');
 ~~~
 
->TODO:
-
-The message for each language is saved in the language file located in `assets/lang/{language code}/` under the project directory, and the file name is the first key in dot notation. That is, messages with keys starting with messages are saved in the following files for each language.
+The message for each language is saved in the language file located in `assets/lang/{language code}/` under the project directory, and the file name is the first key in dot notation. That is, messages with keys starting with `messages` are saved in the following files for each language.
 
 ~~~
 your-project [Project directory]
