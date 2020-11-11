@@ -1,7 +1,7 @@
 # Apricot Document
 
 Click below for the English version.  
-* [[Apricot Document]]
+* [[Features and Overview]]
 
 See below for the Japanese version.  
 日本語バージョンは以下をご覧ください。
